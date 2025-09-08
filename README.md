@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Proyecto2025
 
 This template should help get you started developing with Vue 3 in Vite.
@@ -15,6 +16,7 @@ TypeScript cannot handle type information for `.vue` imports by default, so we r
 See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Project Setup
+
 
 ```sh
 npm install
@@ -62,3 +64,11 @@ npm run test:e2e -- --debug
 ```sh
 npm run lint
 ```
+=======
+# ADS2-2025
+# ADS2-2025
+# ADS2-2025
+# ADS2-2025
+# ADS2-2025
+# ADS2-2025
+>>>>>>> 6323685e0042311aa68863c8eb7a4784e6c0b5b3
