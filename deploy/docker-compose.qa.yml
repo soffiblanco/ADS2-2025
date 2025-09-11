@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ../backend
+    container_name: backend-qa
+    environment:
+      QUARKUS_PROFILE: qa
+      DB_KIND: oracle
+      DB_JDBC_URL: jdbc:oracle:thin:@localhost:1521:QA
+      DB_USER: QA_USER
+      DB_PASSWORD: QA_PASS
+    ports:
+      - "8081:8080"
+    depends_on:
+      - db
+
+  frontend:
+    build: ../frontend
+    container_name: frontend-qa
+    environment:
+      VITE_API_URL: http://backend:8081
+    ports:
+      - "3001:3000"
+
+  db:
+    image: oracleinanutshell/oracle-xe-11g
+    container_name: db-qa
+    environment:
+      ORACLE_USER: QA_USER
+      ORACLE_PASSWORD: QA_PASS
+      ORACLE_DB: QA
+    ports:
+      - "1522:1521"
