@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=app
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=app
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    image: proyecto2025-backend:dev
+    container_name: backend
+    environment:
+      - JAVA_OPTS=-Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager
+      - QUARKUS_DATASOURCE_DB_KIND=postgresql
+      - QUARKUS_DATASOURCE_JDBC_URL=jdbc:postgresql://db:5432/app
+      - QUARKUS_DATASOURCE_USERNAME=app
+      - QUARKUS_DATASOURCE_PASSWORD=app
+      - QUARKUS_HTTP_PORT=8089
+    ports:
+      - "8089:8089"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    container_name: frontend
+    working_dir: /app
+    # ⚠️ Ajusta la ruta a tu carpeta real del frontend (donde está package.json)
+    volumes:
+      - ../frontend:/app
+    environment:
+      - VITE_API_URL=http://backend:8089
+      - REACT_APP_API_URL=http://backend:8089
+      - HOST=0.0.0.0
+      - PORT=3000
+    command: sh -c "npm ci && (npm run dev -- --host 0.0.0.0 --port 3000 || npm run start)"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db_data:

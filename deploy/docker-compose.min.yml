@@ -1,0 +1,9 @@
+services:
+  backend:
+    image: proyecto2025-backend:dev
+    container_name: backend
+    environment:
+      - JAVA_OPTS=-Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager
+    ports:
+      - "8089:8089"
+    restart: unless-stopped
